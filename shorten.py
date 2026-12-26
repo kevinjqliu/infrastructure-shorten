@@ -17,6 +17,7 @@
 import quart
 import yaml
 import asfpy.sqlite
+import requests.structures
 import migrate
 import random
 import string
@@ -25,7 +26,8 @@ import time
 app = quart.Quart(__name__)
 config = yaml.safe_load(open("config.yaml"))
 db = asfpy.sqlite.db(config["db"])
-url_cache = {}
+# Case-insensitive, to match the database schema, where the id column is COLLATE NOCASE
+url_cache = requests.structures.CaseInsensitiveDict()
 
 
 def random_id(length=5):
